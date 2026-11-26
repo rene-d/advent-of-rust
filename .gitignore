@@ -27,3 +27,7 @@ src/year*/day*/target/
 crates/**/Cargo.lock
 
 !/vendor/**
+
+.DS_Store
+.timings.db
+aoc*.toml

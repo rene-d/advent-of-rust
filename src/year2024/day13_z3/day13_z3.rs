@@ -48,12 +48,13 @@ impl ClawMachine {
 
         // find a solution
         if solver.check() == z3::SatResult::Sat
-            && let Some(model) = solver.get_model() {
-                let a_value = model.eval(&a, true).unwrap().as_u64().unwrap();
-                let b_value = model.eval(&b, true).unwrap().as_u64().unwrap();
+            && let Some(model) = solver.get_model()
+        {
+            let a_value = model.eval(&a, true).unwrap().as_u64().unwrap();
+            let b_value = model.eval(&b, true).unwrap().as_u64().unwrap();
 
-                return 3 * (a_value) + (b_value);
-            }
+            return 3 * (a_value) + (b_value);
+        }
 
         0
     }

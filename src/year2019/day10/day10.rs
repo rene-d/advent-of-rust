@@ -3,8 +3,8 @@
 use core::f64;
 use std::cmp::Ordering;
 
-use aoc::math::IntegerMathOps;
 use aoc::Coord;
+use aoc::math::IntegerMathOps;
 use rustc_hash::{FxHashMap, FxHashSet};
 
 // Target of the giant rotating laser

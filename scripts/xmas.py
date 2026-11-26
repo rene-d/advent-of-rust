@@ -84,13 +84,11 @@ def xmas(lang):
     return "\n".join(lines)
 
 
-print(
-    f"""
+print(f"""
 #!/bin/sh
 if [ "$1" = fr ]; then
     {xmas('fr')}
 else
     {xmas('en')}
 fi
-"""
-)
+""")

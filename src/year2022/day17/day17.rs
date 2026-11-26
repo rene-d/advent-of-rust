@@ -148,10 +148,11 @@ pub fn solve(data: &str) -> (usize, u64) {
             heights.push(cave.height() - 1);
             let key = cave.make_key(jets.len());
             if n > 2000
-                && let Some(&prev) = keys.get(&key) {
-                    start = prev;
-                    end = n;
-                }
+                && let Some(&prev) = keys.get(&key)
+            {
+                start = prev;
+                end = n;
+            }
             keys.insert(key, n);
         }
 
@@ -167,7 +168,8 @@ pub fn solve(data: &str) -> (usize, u64) {
         let q = remaining_rocks / cycle_length;
         let r = usize::try_from(remaining_rocks % cycle_length).unwrap();
 
-        part2 = u64::try_from(heights[start + r]).unwrap() + q * u64::try_from(heights[end] - heights[start]).unwrap();
+        part2 = u64::try_from(heights[start + r]).unwrap()
+            + q * u64::try_from(heights[end] - heights[start]).unwrap();
     }
 
     (part1, part2)

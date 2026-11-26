@@ -27,11 +27,7 @@ impl Puzzle {
         };
 
         let minus_one = |i: usize| {
-            if i == 1 {
-                nb_cups
-            } else {
-                i - 1
-            }
+            if i == 1 { nb_cups } else { i - 1 }
         };
 
         let mut pos = vec![0usize; nb_cups + 1];

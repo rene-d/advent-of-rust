@@ -64,9 +64,9 @@ impl Puzzle {
 
                 // max visibility from the tree to the right
                 visibility = 0;
-                for i in x + 1..self.nx {
+                for &t in &self.trees[y][x + 1..self.nx] {
                     visibility += 1;
-                    if tree <= self.trees[y][i] {
+                    if tree <= t {
                         break;
                     }
                 }
@@ -84,9 +84,9 @@ impl Puzzle {
 
                 // downwards
                 visibility = 0;
-                for i in y + 1..self.ny {
+                for row in &self.trees[y + 1..self.ny] {
                     visibility += 1;
-                    if tree <= self.trees[i][x] {
+                    if tree <= row[x] {
                         break;
                     }
                 }

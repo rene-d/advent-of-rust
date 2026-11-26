@@ -1,8 +1,8 @@
 //! [Day 13: Distress Signal](https://adventofcode.com/2022/day/13)
 
 use nom::{
-    branch::alt, bytes::complete::tag, character::complete::i32, combinator::map,
-    multi::separated_list0, sequence::delimited, IResult, Parser,
+    IResult, Parser, branch::alt, bytes::complete::tag, character::complete::i32, combinator::map,
+    multi::separated_list0, sequence::delimited,
 };
 use std::cmp::Ordering;
 

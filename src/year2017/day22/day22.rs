@@ -87,7 +87,7 @@ impl Puzzle {
 
         let mut infections = 0;
 
-        for _idx in 0..10_000_000 {
+        for idx in 0..10_000_000 {
             let node = nodes.entry((x, y)).or_insert(State::Clean);
 
             (dir, *node) = match node {
@@ -100,20 +100,7 @@ impl Puzzle {
                 State::Flagged => ((dir + 2) % 4, State::Clean),    // go back
             };
 
-            #[cfg(feature = "ascii")]
-            if _idx < 100_000 {
-                if _idx % 250 == 0 {
-                    self.draw_frame(
-                        &nodes,
-                        -42,
-                        42,
-                        -42,
-                        42,
-                        &format!("grid_{:05}.ppm", idx / 250),
-                        4,
-                    );
-                }
-            }
+            Self::draw_step(&nodes, idx);
 
             // move
             let (dx, dy) = MOVES[dir];
@@ -122,35 +109,47 @@ impl Puzzle {
         }
 
         #[cfg(feature = "ascii")]
-        self.draw(&nodes);
+        Self::draw(&nodes);
 
         infections
     }
 
+    /// Exporte une image toutes les 250 itérations parmi les 100 000 premières.
     #[cfg(feature = "ascii")]
-    fn draw(&self, nodes: &FxHashMap<(i32, i32), State>) {
+    fn draw_step(nodes: &FxHashMap<(i32, i32), State>, idx: u32) {
+        if idx < 100_000 && idx.is_multiple_of(250) {
+            Self::draw_frame(
+                nodes,
+                (-42, 42),
+                (-42, 42),
+                &format!("grid_{:05}.ppm", idx / 250),
+                4,
+            );
+        }
+    }
+
+    /// Sans la feature `ascii`, aucune image n'est générée.
+    #[cfg(not(feature = "ascii"))]
+    const fn draw_step(_nodes: &FxHashMap<(i32, i32), State>, _idx: u32) {}
+
+    #[cfg(feature = "ascii")]
+    fn draw(nodes: &FxHashMap<(i32, i32), State>) {
         let min_x = *nodes.keys().map(|(x, _)| x).min().unwrap();
         let max_x = *nodes.keys().map(|(x, _)| x).max().unwrap();
         let min_y = *nodes.keys().map(|(_, y)| y).min().unwrap();
         let max_y = *nodes.keys().map(|(_, y)| y).max().unwrap();
 
-        eprintln!(
-            "Part 2 min_x: {}, max_x: {}, min_y: {}, max_y: {}",
-            min_x, max_x, min_y, max_y
-        );
+        eprintln!("Part 2 min_x: {min_x}, max_x: {max_x}, min_y: {min_y}, max_y: {max_y}");
 
-        self.draw_frame(nodes, min_x, max_x, min_y, max_y, "grid.ppm", 4);
+        Self::draw_frame(nodes, (min_x, max_x), (min_y, max_y), "grid.ppm", 4);
         eprintln!("sips -s format png grid.ppm --out grid.png");
     }
 
     #[cfg(feature = "ascii")]
     fn draw_frame(
-        &self,
         nodes: &FxHashMap<(i32, i32), State>,
-        min_x: i32,
-        max_x: i32,
-        min_y: i32,
-        max_y: i32,
+        (min_x, max_x): (i32, i32),
+        (min_y, max_y): (i32, i32),
         frame: &str,
         pixel_size: u32,
     ) {
@@ -167,7 +166,7 @@ impl Puzzle {
 
         if let Ok(file) = File::create(frame) {
             let mut writer = BufWriter::new(file);
-            writeln!(writer, "P6\n{} {}\n255", img_w, img_h).unwrap();
+            writeln!(writer, "P6\n{img_w} {img_h}\n255").unwrap();
 
             for y in y_range {
                 let mut rows = vec![Vec::with_capacity((img_w * 3) as usize); pixel_size as usize];

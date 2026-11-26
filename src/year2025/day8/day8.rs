@@ -49,8 +49,7 @@ impl Puzzle {
     fn part1(&self, connections: usize) -> i32 {
         let mut dsu = aoc::UnionFind::new(self.points.len());
 
-        for i in 0..connections.min(self.edges.len()) {
-            let e = self.edges[i];
+        for e in self.edges.iter().take(connections) {
             dsu.unite(e.1, e.2);
         }
 

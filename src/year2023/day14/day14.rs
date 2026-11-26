@@ -128,12 +128,10 @@ impl Dish {
     fn load(&self) -> usize {
         let mut result = 0;
         for y in (0..self.sy).rev() {
-            let mut n = 0;
-            for x in 0..self.sx {
-                if self.grid[y][x] == 'O' {
-                    n += 1;
-                }
-            }
+            let n = self.grid[y][..self.sx]
+                .iter()
+                .filter(|&&c| c == 'O')
+                .count();
             result += n * (self.sy - y);
         }
         result
@@ -165,12 +163,15 @@ impl Dish {
     fn export_frame(&self, frame: u32) {
         const SCALE: u32 = 2;
 
-        let mut imgbuf = image::ImageBuffer::new(self.sx as u32 * SCALE, self.sy as u32 * SCALE);
+        let mut imgbuf = image::ImageBuffer::new(
+            u32::try_from(self.sx).unwrap() * SCALE,
+            u32::try_from(self.sy).unwrap() * SCALE,
+        );
 
         // Iterate over the coordinates and pixels of the image
         for (x, y, pixel) in imgbuf.enumerate_pixels_mut() {
-            let g = (0.4 * y as f32) as u8;
-            let b = (0.4 * x as f32) as u8;
+            let g = u8::try_from(y * 2 / 5).unwrap();
+            let b = u8::try_from(x * 2 / 5).unwrap();
             *pixel = image::Rgb([0, g, b]);
         }
 
@@ -195,12 +196,14 @@ impl Dish {
 
     /// Export frames to make an animation of the platform's tilt.
     fn anim(data: &str) -> std::io::Result<()> {
+        use std::io::Write;
+
         let mut dish = Self::new(data);
         let mut seen = rustc_hash::FxHashSet::default();
 
         let mut frame = 0;
 
-        let mut show = |dish: &Dish| {
+        let mut show = |dish: &Self| {
             dish.export_frame(frame);
             frame += 1;
         };
@@ -219,8 +222,6 @@ impl Dish {
             show(&dish);
         }
 
-        use std::io::Write;
-
         let mut magick = std::process::Command::new("magick")
             .args(["-script", "-"])
             .stdin(std::process::Stdio::piped())
@@ -228,11 +229,11 @@ impl Dish {
             .spawn()?;
 
         let child_stdin = magick.stdin.as_mut().unwrap();
-        child_stdin.write(b"-delay 20 -loop 0\n")?;
+        child_stdin.write_all(b"-delay 20 -loop 0\n")?;
         for i in (0..frame).step_by(9) {
             child_stdin.write_fmt(format_args!("frame_{i:03}.png\n"))?;
         }
-        child_stdin.write(b"-write anim.gif\n")?;
+        child_stdin.write_all(b"-write anim.gif\n")?;
 
         magick.wait_with_output()?;
 
@@ -315,7 +316,7 @@ pub fn main() {
     let args = aoc::parse_args();
 
     #[cfg(feature = "anim")]
-    let _ = Dish::anim(&args.input());
+    let _ = Dish::anim(args.input());
 
     #[cfg(not(feature = "anim"))]
     args.run(solve);

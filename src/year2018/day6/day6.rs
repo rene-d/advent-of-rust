@@ -75,10 +75,8 @@ impl Puzzle {
         // start the count at 1 to use 0 as value for infinite
         let mut counts = vec![1; self.points.len()];
 
-        for y in 0..N {
-            for x in 0..N {
-                let c = grid[y][x];
-
+        for (y, row) in grid.iter().enumerate() {
+            for (x, &c) in row.iter().enumerate() {
                 if c == 255 {
                     // coordinates at equal distance of two or more points
                     // do not count

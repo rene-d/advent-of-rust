@@ -1,7 +1,7 @@
 //! [Day 13: Distress Signal](https://adventofcode.com/2022/day/13)
 
-use pest::iterators::Pair;
 use pest::Parser;
+use pest::iterators::Pair;
 use pest_derive::Parser;
 use std::cmp::Ordering;
 

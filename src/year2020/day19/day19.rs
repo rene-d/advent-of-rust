@@ -1,7 +1,7 @@
 //! [Day 19: Monster Messages](https://adventofcode.com/2020/day/19)
 
-use rustc_hash::FxHashMap;
 use rayon::prelude::*;
+use rustc_hash::FxHashMap;
 
 enum Rule {
     Ch(char),

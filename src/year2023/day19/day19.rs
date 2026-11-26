@@ -284,27 +284,25 @@ impl Puzzle {
                         q.push_back((name.clone(), ratings.clone()));
                     }
 
-                    Rule::Condition((variable, op, value, link)) => {
-                        match variable.as_str() {
-                            "x" => {
-                                q.push_back((link.clone(), ratings.update_x(op, *value)));
-                            }
-
-                            "m" => {
-                                q.push_back((link.clone(), ratings.update_m(op, *value)));
-                            }
-
-                            "a" => {
-                                q.push_back((link.clone(), ratings.update_a(op, *value)));
-                            }
-
-                            "s" => {
-                                q.push_back((link.clone(), ratings.update_s(op, *value)));
-                            }
-
-                            _ => panic!(),
+                    Rule::Condition((variable, op, value, link)) => match variable.as_str() {
+                        "x" => {
+                            q.push_back((link.clone(), ratings.update_x(op, *value)));
                         }
-                    }
+
+                        "m" => {
+                            q.push_back((link.clone(), ratings.update_m(op, *value)));
+                        }
+
+                        "a" => {
+                            q.push_back((link.clone(), ratings.update_a(op, *value)));
+                        }
+
+                        "s" => {
+                            q.push_back((link.clone(), ratings.update_s(op, *value)));
+                        }
+
+                        _ => panic!(),
+                    },
                 }
             }
 

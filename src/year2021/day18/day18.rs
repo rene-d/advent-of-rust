@@ -92,25 +92,26 @@ impl Snailfish {
     fn split(&mut self) -> bool {
         for i in (0..MAX_SIZE).step_by(2) {
             if let Some(num) = self.v[i]
-                && num >= 10 {
-                    self.v[i] = Some(num / 2);
+                && num >= 10
+            {
+                self.v[i] = Some(num / 2);
 
-                    let mut k = 1;
-                    let mut ii = i;
-                    while ii % 2 == 0 && k < DEPTH {
-                        k *= 2;
-                        ii /= 2;
-                    }
-                    while k > 0 {
-                        let j = i + k;
-                        if j < MAX_SIZE && self.v[j].is_none() {
-                            self.v[j] = Some(num.div_ceil(2));
-                            return true;
-                        }
-                        k /= 2;
-                    }
-                    panic!("Unable to find slot for split");
+                let mut k = 1;
+                let mut ii = i;
+                while ii % 2 == 0 && k < DEPTH {
+                    k *= 2;
+                    ii /= 2;
                 }
+                while k > 0 {
+                    let j = i + k;
+                    if j < MAX_SIZE && self.v[j].is_none() {
+                        self.v[j] = Some(num.div_ceil(2));
+                        return true;
+                    }
+                    k /= 2;
+                }
+                panic!("Unable to find slot for split");
+            }
         }
         false
     }

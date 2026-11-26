@@ -96,11 +96,7 @@ impl Puzzle {
             i += 1;
         }
 
-        if reorder {
-            pu[pu.len() / 2]
-        } else {
-            0
-        }
+        if reorder { pu[pu.len() / 2] } else { 0 }
     }
 }
 

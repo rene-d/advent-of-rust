@@ -480,12 +480,10 @@ fn run_solution(
     }
 
     #[cfg(feature = "timingsdb")]
-    let best_elapsed = if let Some(db) = db {
+    let best_elapsed = db.map_or(elapsed, |db| {
         db.update(sol.year, sol.day, input_txt, elapsed)
             .unwrap_or(elapsed)
-    } else {
-        elapsed
-    };
+    });
     #[cfg(not(feature = "timingsdb"))]
     let best_elapsed = elapsed;
 

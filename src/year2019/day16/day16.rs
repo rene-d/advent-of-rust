@@ -16,18 +16,33 @@ fn parse_data(data: &str) -> Vec<u8> {
         .collect()
 }
 
-/// Compute a phase of the Flawed Frequency Transmission (FFT)
+/// Compute a phase of the Flawed Frequency Transmission (FFT).
+///
+/// The pattern for output digit `n` is made of runs of `n + 1` identical values
+/// (0, 1, 0, -1). With prefix sums, each run costs a single subtraction,
+/// so a phase is O(n log n) instead of O(n²).
 fn fft(signal: &mut [u8]) {
-    let pattern = [0, 1, 0, -1];
+    let len = signal.len();
 
-    let phase = signal.to_owned();
+    let mut prefix = vec![0i32; len + 1];
+    for (i, &digit) in signal.iter().enumerate() {
+        prefix[i + 1] = prefix[i] + i32::from(digit);
+    }
 
-    for n in 0..signal.len() {
-        let mut s = 0;
-        for i in 0..signal.len() {
-            s += pattern[(1 + i) / (1 + n) % 4] * i32::from(phase[i]);
+    for (n, digit) in signal.iter_mut().enumerate() {
+        let width = n + 1;
+        let mut sum = 0;
+        let mut sign = 1;
+        let mut start = n; // first run of 1s starts at index n
+
+        while start < len {
+            let end = (start + width).min(len);
+            sum += sign * (prefix[end] - prefix[start]);
+            sign = -sign;
+            start += 2 * width;
         }
-        signal[n] = u8::try_from(s.abs() % 10).unwrap();
+
+        *digit = u8::try_from(sum.abs() % 10).unwrap();
     }
 }
 
@@ -40,30 +55,62 @@ fn part1(data: &[u8]) -> u32 {
     p[0..8].iter().fold(0, |acc, d| acc * 10 + u32::from(*d))
 }
 
+/// Binomial coefficient C(n, k) modulo 5, using Lucas' theorem.
+const fn binomial_mod5(mut n: usize, mut k: usize) -> u32 {
+    const PASCAL: [[u32; 5]; 5] = [
+        [1, 0, 0, 0, 0],
+        [1, 1, 0, 0, 0],
+        [1, 2, 1, 0, 0],
+        [1, 3, 3, 1, 0],
+        [1, 4, 1, 4, 1],
+    ];
+
+    let mut r = 1;
+    while k > 0 {
+        r = r * PASCAL[n % 5][k % 5] % 5;
+        if r == 0 {
+            break;
+        }
+        n /= 5;
+        k /= 5;
+    }
+    r
+}
+
 /// Solve part two: find the eight-digit message embedded in the final output list.
+///
+/// The offset lies in the second half of the signal, where a phase is just the
+/// suffix sum modulo 10. After 100 phases, the digit at position `i` is:
+///
+/// `out[i] = Σ_j C(99 + j, j) · p[i + j]  (mod 10)`
+///
+/// The coefficients modulo 10 are obtained from modulo 2 (Lucas: odd iff `j & 99 == 0`)
+/// and modulo 5 (Lucas), recombined with the CRT: `x = 5·a + 6·b (mod 10)`.
 fn part2(data: &[u8]) -> u32 {
+    const PHASES: usize = 100;
+
     let offset = data[0..7].iter().fold(0, |acc, d| acc * 10 + (*d as usize));
 
     let n = data.len() * 10_000 - offset;
-    let mut p = vec![0u8; n];
-    let mut t = vec![0u8; n];
+    let p: Vec<u8> = (0..n).map(|i| data[(i + offset) % data.len()]).collect();
 
-    for i in 0..n {
-        p[i] = data[(i + offset) % data.len()];
-    }
+    let coef: Vec<u32> = (0..n)
+        .map(|j| {
+            let mod2 = u32::from(j & (PHASES - 1) == 0);
+            let mod5 = binomial_mod5(PHASES - 1 + j, j);
+            (5 * mod2 + 6 * mod5) % 10
+        })
+        .collect();
 
-    for _ in 0..100 {
-        // value is the sum of all values at its right modulo 10
-        let mut s = 0;
-        for i in (0..n).rev() {
-            s = (s + p[i]) % 10;
-            t[i] = s;
-        }
-
-        p.clone_from(&t);
-    }
-
-    p[0..8].iter().fold(0, |acc, d| acc * 10 + u32::from(*d))
+    (0..8).fold(0, |acc, i| {
+        let digit = coef
+            .iter()
+            .zip(&p[i..])
+            .map(|(&c, &x)| c * u32::from(x))
+            .sum::<u32>()
+            % 10;
+        acc * 10 + digit
+    })
 }
 
 /// # Panics

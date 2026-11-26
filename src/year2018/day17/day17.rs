@@ -1,6 +1,6 @@
 //! [Day 17: Reservoir Research](https://adventofcode.com/2018/day/17)
 
-use nom::{bytes::complete::tag, character::complete::u32 as parse_u32, IResult};
+use nom::{IResult, bytes::complete::tag, character::complete::u32 as parse_u32};
 use rustc_hash::FxHashMap;
 
 const CLAY: u8 = 1;

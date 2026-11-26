@@ -10,8 +10,7 @@ struct Puzzle {
 impl Puzzle {
     /// Initialize from the puzzle input.
     fn new(data: &str) -> Self {
-        let   grid = aoc::Grid::<char>::parse(data, ' ');
-
+        let grid = aoc::Grid::<char>::parse(data, ' ');
 
         // find start
         let start = (0..grid.width())

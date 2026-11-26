@@ -72,13 +72,9 @@ impl Puzzle {
                 .ge(&px) // x-px if x>=px, px-x otherwises
                 .ite(&Int::sub(&[&x, &px]), &Int::sub(&[&px, &x]));
 
-            let dy = y
-                .ge(&py)
-                .ite(&Int::sub(&[&y, &py]), &Int::sub(&[&py, &y]));
+            let dy = y.ge(&py).ite(&Int::sub(&[&y, &py]), &Int::sub(&[&py, &y]));
 
-            let dz = z
-                .ge(&pz)
-                .ite(&Int::sub(&[&z, &pz]), &Int::sub(&[&pz, &z]));
+            let dz = z.ge(&pz).ite(&Int::sub(&[&z, &pz]), &Int::sub(&[&pz, &z]));
 
             Int::add(&[&dx, &dy, &dz])
         };

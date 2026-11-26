@@ -36,9 +36,10 @@ fn parse(output: &str) -> (&str, Vec<&str>, Vec<&str>) {
     for line in output.lines() {
         if let Some(s) = line.strip_prefix("== ")
             && let Some(s) = s.strip_suffix(" ==")
-                && room.is_empty() {
-                    room = s;
-                }
+            && room.is_empty()
+        {
+            room = s;
+        }
 
         if let Some(s) = line.strip_prefix("- ") {
             match s {

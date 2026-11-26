@@ -11,8 +11,28 @@ pub fn main() {
 /// # Panics
 #[must_use]
 pub fn solve(data: &str) -> (usize, usize) {
+    #[cfg(feature = "gpu")]
+    if let Some(gpu) = md5gpu::Md5Gpu::new() {
+        let salt = data.trim().as_bytes();
+        let gpu = &gpu;
+        let batch = |stretching: u32| {
+            move |start: usize| {
+                let start = u32::try_from(start).unwrap();
+                gpu.stretch(salt, start, GPU_BATCH_SIZE, stretching)
+                    .iter()
+                    .map(analyze)
+                    .collect()
+            }
+        };
+        return (find_key_with(batch(0)), find_key_with(batch(2016)));
+    }
+
     (find_key(data, 0), find_key(data, 2016))
 }
+
+/// Number of indices hashed per GPU dispatch.
+#[cfg(feature = "gpu")]
+const GPU_BATCH_SIZE: u32 = 1 << 14;
 
 const HEX_DIGITS: [u8; 16] = *b"0123456789abcdef";
 
@@ -39,9 +59,14 @@ fn compute_hash(salt: &[u8], index: usize, stretching: usize) -> HashData {
         digest = md5::compute(hex);
     }
 
+    analyze(&digest.0)
+}
+
+/// Find the first triplet and all quintuplets of a digest.
+fn analyze(digest: &[u8; 16]) -> HashData {
     // Convert final digest to hex for analysis
     let mut hex = [0u8; 32];
-    for (i, b) in digest.0.iter().enumerate() {
+    for (i, b) in digest.iter().enumerate() {
         hex[i * 2] = HEX_DIGITS[usize::from(b >> 4)];
         hex[i * 2 + 1] = HEX_DIGITS[usize::from(b & 0xf)];
     }
@@ -87,6 +112,17 @@ fn find_key(data: &str, stretching: usize) -> usize {
     let salt = data.trim().as_bytes();
     let batch_size = 5000;
 
+    find_key_with(|start| {
+        (start..start + batch_size)
+            .into_par_iter()
+            .map(|i| compute_hash(salt, i, stretching))
+            .collect()
+    })
+}
+
+/// Find the index of the 64th key. `next_batch(start)` returns the analysis of
+/// the hashes of consecutive indices starting at `start`.
+fn find_key_with(mut next_batch: impl FnMut(usize) -> Vec<HashData>) -> usize {
     let mut hashes: Vec<HashData> = Vec::new();
     let mut search_idx = 0;
     let mut keys_found = 0;
@@ -95,15 +131,7 @@ fn find_key(data: &str, stretching: usize) -> usize {
         // Ensure we have enough hashes to check the next 1000 items
         let needed_len = search_idx + 1000 + 1;
         if hashes.len() < needed_len {
-            let start = hashes.len();
-            let end = start + batch_size;
-
-            // Generate next batch in parallel
-            let new_hashes: Vec<HashData> = (start..end)
-                .into_par_iter()
-                .map(|i| compute_hash(salt, i, stretching))
-                .collect();
-
+            let new_hashes = next_batch(hashes.len());
             hashes.extend(new_hashes);
         }
 
@@ -112,15 +140,10 @@ fn find_key(data: &str, stretching: usize) -> usize {
             if let Some(t) = h.triplet {
                 let mask = 1 << t;
                 // Check if any of the next 1000 hashes has the corresponding quintuplet
-                let mut found = false;
-                for k in 1..=1000 {
-                    if hashes[search_idx + k].quintuplets & mask != 0 {
-                        found = true;
-                        break;
-                    }
-                }
-
-                if found {
+                if hashes[search_idx + 1..=search_idx + 1000]
+                    .iter()
+                    .any(|n| n.quintuplets & mask != 0)
+                {
                     keys_found += 1;
                     if keys_found == 64 {
                         return search_idx;

@@ -114,11 +114,12 @@ impl Puzzle {
 
             for gate in &waiting_gates {
                 if let Some(&a) = wires.get(&gate.a)
-                    && let Some(&b) = wires.get(&gate.b) {
-                        let r = gate.op.eval(a, b);
-                        *wires.entry(gate.r.clone()).or_default() = r;
-                        continue;
-                    }
+                    && let Some(&b) = wires.get(&gate.b)
+                {
+                    let r = gate.op.eval(a, b);
+                    *wires.entry(gate.r.clone()).or_default() = r;
+                    continue;
+                }
 
                 next_waiting.push(*gate);
             }

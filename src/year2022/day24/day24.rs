@@ -179,17 +179,9 @@ impl Puzzle {
                 } else if x == 0 || x == self.x_max {
                     "#"
                 } else if y == 0 {
-                    if x == self.x_entry {
-                        "."
-                    } else {
-                        "#"
-                    }
+                    if x == self.x_entry { "." } else { "#" }
                 } else if y == self.y_max {
-                    if x == self.x_exit {
-                        "."
-                    } else {
-                        "#"
-                    }
+                    if x == self.x_exit { "." } else { "#" }
                 } else {
                     let mut c = ".";
                     let mut b = 0usize;
@@ -219,11 +211,7 @@ impl Puzzle {
                         b += 1;
                     }
 
-                    if b > 1 {
-                        &"01234"[b..=b]
-                    } else {
-                        c
-                    }
+                    if b > 1 { &"01234"[b..=b] } else { c }
                 };
             }
 

@@ -30,7 +30,7 @@ fn init_first_warehouse(input: &str) -> (Grid, Coord) {
 }
 
 fn init_second_warehouse(input: &str) -> (Grid, Coord) {
-    let simple = Grid::parse(input,'#');
+    let simple = Grid::parse(input, '#');
     let mut grid = Grid::with_size(simple.width() * 2, simple.height(), ' ', '#');
     let mut start = Coord::new(0, 0);
 
@@ -117,10 +117,10 @@ fn save_warehouse(
     const SCALE: u32 = 11;
 
     // limit the frame count
-    if moves > 1000 && n % 20 != 0 {
+    if moves > 1000 && !n.is_multiple_of(20) {
         return Ok(());
     }
-    if moves > 100 && n % 5 != 0 {
+    if moves > 100 && !n.is_multiple_of(5) {
         return Ok(());
     }
 

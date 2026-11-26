@@ -1,6 +1,6 @@
 //! [Day 11: Space Police](https://adventofcode.com/2019/day/11)
 
-use aoc::{ocr, Coord, Grid};
+use aoc::{Coord, Grid, ocr};
 use intcode::{Computer, State};
 use rustc_hash::FxHashMap;
 

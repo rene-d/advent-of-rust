@@ -10,10 +10,10 @@ impl Puzzle {
         let s = data.trim_ascii();
         let width = u32::try_from(s.len()).unwrap();
         assert!(width <= 128, "input too wide for u128 bitset");
-        let trap_bits =
-            s.bytes()
-                .enumerate()
-                .fold(0u128, |acc, (i, b)| if b == b'^' { acc | (1u128 << i) } else { acc });
+        let trap_bits = s
+            .bytes()
+            .enumerate()
+            .fold(0u128, |acc, (i, b)| if b == b'^' { acc | (1u128 << i) } else { acc });
         Self { trap_bits, width }
     }
 

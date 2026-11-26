@@ -569,7 +569,8 @@ def build_all(filter_yearday: set[tuple[int, int]], filter_lang: t.Iterable[str]
                 # env_copy["RUSTFLAGS"] = "-C target-cpu=native"
                 print_log(f"{FEINT}{ITALIC}cargo build {m}{RESET}", end=TRANSIENT)
                 subprocess.check_call(
-                    ["cargo", "build", "--manifest-path", m, "--release", "--quiet", "-F", "timingsdb"], env=env_copy
+                    ["cargo", "build", "--manifest-path", m, "--release", "--quiet", "--features", "timingsdb,gpu"],
+                    env=env_copy,
                 )
 
         except FileNotFoundError:
@@ -719,6 +720,19 @@ def parse_duration_ns(s: str) -> int:
     return elapsed
 
 
+def format_duration(ns: float) -> str:
+    """
+    Format a duration given in nanoseconds with the most suitable unit.
+    """
+    if abs(ns) < 10**3:
+        return f"{ns:.0f} ns"
+    if abs(ns) < 10**6:
+        return f"{ns / 10**3:.3f} µs"
+    if abs(ns) < 10**9:
+        return f"{ns / 10**6:.3f} ms"
+    return f"{ns / 10**9:.3f} s "
+
+
 def run(
     prog: Path,
     lang: str,
@@ -837,6 +851,7 @@ def run_day(
     terminal_columns: int,
     wait: float,
     quiet: int,
+    gains: dict,
 ):
     elapsed_by_lang = defaultdict(list)
     improved_timing = 0
@@ -877,7 +892,7 @@ def run_day(
             e = check_cache(key, prog, "solutions", ("elapsed", "status", "answers"), no_age_check=dry_run)
             in_cache = e is not None
 
-            timing_status = "☽" if in_cache else " "
+            timing_status = "🌑" if in_cache else "  "
 
             if (not in_cache and not dry_run) or refresh:
                 nb_expected = aoc_nb_answers(year, day)
@@ -894,7 +909,7 @@ def run_day(
                         # if the solution is valid and faster than the cached one, update it
                         if e["status"] in ("ok", "unknown") and cached_e["elapsed"] > timing:
                             update_cache(key, prog, "solutions", e, use_sha256=True)
-                            timing_status = "☀️"
+                            timing_status = "🌞"
                             improved_timing += 1
                             improved_timing_gain += cached_e["elapsed"] - timing
                         else:
@@ -908,6 +923,17 @@ def run_day(
                     else:
                         # no cached solution or invalid solution in the cache
                         update_cache(key, prog, "solutions", e, use_sha256=True)
+
+                    # remember the first known timing and the best one
+                    if cached_e and cached_e["status"] in ("ok", "unknown"):
+                        old_timing = cached_e["elapsed"]
+                    elif e["status"] in ("ok", "unknown"):
+                        old_timing = timing
+                    else:
+                        old_timing = None
+                    if old_timing is not None:
+                        timings = gains[year, day, mday, lang].setdefault(crc, [old_timing, timing])
+                        timings[1] = timing
 
                 if wait is not None:
                     if quiet == 0:
@@ -1206,12 +1232,14 @@ def run_task(
     terminal_columns,
     stats_elapsed,
     significant_gain_ns: int,
+    gains: dict,
 ):
     """
     TODO.
     """
 
     without_improvement_count = 0
+    loop_width = len(str(args.loop))
 
     for loop in itertools.count(start=1):
         if args.loop < 0:
@@ -1235,6 +1263,7 @@ def run_task(
             terminal_columns,
             args.wait,
             args.quiet,
+            gains,
         )
 
         if not elapsed or args.prune:
@@ -1284,7 +1313,7 @@ def run_task(
                     print(
                         f"{GREEN}[{year}-{day:2}] loop: {loop:2}"
                         f" improved timings: {improved_count:3}/{nb_runs:3}"
-                        f" ( {without_improvement_count} of {args.loop})"
+                        f" ({without_improvement_count:{loop_width}} of {args.loop})"
                         f"  elapsed: {elapsed_overall_str} {gain_str}"
                         f"{RESET}"
                     )
@@ -1296,7 +1325,7 @@ def run_task(
                     print(
                         f"{CYAN}[{year}-{day:2}] loop: {loop:2}"
                         f" improved timings: {improved_count:3}/{nb_runs:3}"
-                        f" ( {without_improvement_count} of {args.loop})"
+                        f" ({without_improvement_count:{loop_width}} of {args.loop})"
                         f"  elapsed: {elapsed_overall_str} {gain_str}"
                         f"{RESET}"
                     )
@@ -1315,6 +1344,71 @@ def run_task(
 
             if without_improvement_count >= args.loop:
                 break
+
+
+def print_gains(gains: dict, significant_gain_ns: int):
+    """
+    Print the summary of the time saved by the option -L/--loop.
+
+    `gains` maps (year, day, mday, lang) to {crc: [old timing, new timing]}, in nanoseconds.
+    """
+
+    def show(old: float, new: float) -> str:
+        delta = new - old
+        percent = 100 * delta / old if old else 0
+        color = GREEN if delta < 0 else GRAY
+        return (
+            f"{format_duration(old):>11} -> {WHITE}{format_duration(new):>11}{RESET}"
+            f"  delta: {color}{format_duration(delta):>11} ({percent:6.1f}%){RESET}"
+        )
+
+    rows = []  # average per input
+    overall_old, overall_new, nb_timings = 0, 0, 0
+    totals = defaultdict(lambda: [0, 0])
+
+    for (year, day, mday, lang), timings in gains.items():
+        sum_old = sum(old for old, _ in timings.values())
+        sum_new = sum(new for _, new in timings.values())
+        n = len(timings)
+
+        overall_old += sum_old
+        overall_new += sum_new
+        nb_timings += n
+
+        totals[lang][0] += sum_old / n
+        totals[lang][1] += sum_new / n
+
+        if sum_new < sum_old:
+            rows.append((sum_old - sum_new, year, day, mday, lang, sum_old / n, sum_new / n, n))
+
+    # same threshold as the loops: gain over all inputs
+    significant = [row for row in rows if row[0] >= significant_gain_ns]
+    insignificant = len(rows) - len(significant)
+
+    print(f"{CR}{CLEAR_EOL}")
+    print(f"{BOLD}IMPROVED PUZZLES:{RESET} {len(significant)} of {len(gains)} solution{'s' if len(gains) > 1 else ''}")
+
+    # the biggest improvement first
+    significant.sort(key=lambda row: (row[6] - row[5], row[1:5]))
+    for _, year, day, mday, lang, old, new, n in significant:
+        puzzle = f"[{year}-{day:02d}{mday.removeprefix(str(day))}]"
+        inputs = f" {FEINT}({n} inputs){RESET}" if n > 1 else ""
+        print(f"{CYAN}{puzzle:<16}{RESET} {YELLOW}{lang:<10}{RESET} : {show(old, new)}{inputs}")
+    if insignificant:
+        print(
+            f"{FEINT}and {insignificant} insignificant improvement{'s' if insignificant > 1 else ''}"
+            f" (less than {format_duration(significant_gain_ns).strip()}){RESET}"
+        )
+
+    print()
+    print(f"{BOLD}TIME SAVED:{RESET}")
+    if len(totals) > 1:
+        for lang, (old, new) in sorted(totals.items()):
+            print(f"{YELLOW}{lang:<10}{RESET} : {show(old, new)}")
+    print(f"total      : {show(sum(o for o, _ in totals.values()), sum(n for _, n in totals.values()))}")
+    if nb_timings != len(gains):
+        # several inputs per puzzle
+        print(f"overall    : {show(overall_old, overall_new)}")
 
 
 def set_auto_filter(args) -> set[tuple[int, int]]:
@@ -1496,6 +1590,7 @@ def main():
 
         problems = []
         stats_elapsed = dict()
+        gains = defaultdict(dict)
 
         # if filters in arguments, return them
         # else if in subdirectoy "src/year<year>/day<day>" set the filter
@@ -1586,6 +1681,7 @@ def main():
                 terminal_columns,
                 stats_elapsed,
                 significant_gain_ns,
+                gains,
             )
 
             shown_in_year += 1
@@ -1691,6 +1787,9 @@ def main():
 
             elif len(languages) > 1:
                 print("Use option -C/--comparison to display duration comparison.")
+
+        if args.quiet < 2 and args.loop and gains:
+            print_gains(gains, significant_gain_ns)
 
         if args.quiet < 2 and problems:
             print()

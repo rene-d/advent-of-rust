@@ -1,8 +1,8 @@
 //! [Day 20: Race Condition](https://adventofcode.com/2024/day/20)
 
+use rayon::prelude::*;
 use rustc_hash::FxHashMap;
 use std::collections::BinaryHeap;
-use rayon::prelude::*;
 
 use aoc::Coord;
 

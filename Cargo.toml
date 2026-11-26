@@ -10,6 +10,7 @@ repository = "https://github.com/rene-d/advent-of-rust"
 ascii = []
 anim = ["image"]
 timingsdb = ["sha2", "libsql", "tokio"]
+gpu = ["md5gpu", "md5gpu/cuda"]
 
 [build-dependencies]
 cc = "*"
@@ -18,6 +19,7 @@ cc = "*"
 aoc = { path = "crates/aoc" }
 assembunny = { path = "crates/assembunny" }
 intcode = { path = "crates/intcode" }
+md5gpu = { path = "crates/md5gpu", optional = true }
 
 rustc-hash = "*"
 colored = "*"
@@ -39,7 +41,6 @@ num = "*"
 fraction = "*"
 indicatif = "*"
 itertools = "*"
-lazy_static = "*"
 md5 = "*"
 image = { version = "*", optional = true }
 geo = "*"

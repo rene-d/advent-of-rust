@@ -20,14 +20,13 @@ fn part1(data: &str) -> u32 {
 
     // part 1
     init_lights(&mut grid, data);
-    for _step in 0..STEPS {
+    for step in 0..STEPS {
         switch_lights(&mut grid);
 
         #[cfg(feature = "ascii")]
         print_ascii(&grid);
 
-        #[cfg(feature = "anim")]
-        export_frame(1, _step, &grid);
+        export_frame(1, step, &grid);
     }
 
     count_lights(&grid)
@@ -39,15 +38,14 @@ fn part2(data: &str) -> u32 {
 
     // part 2
     init_lights(&mut grid, data);
-    for _step in 0..STEPS {
+    for step in 0..STEPS {
         corners_on(&mut grid);
         switch_lights(&mut grid);
 
         #[cfg(feature = "ascii")]
         print_ascii(&grid);
 
-        #[cfg(feature = "anim")]
-        export_frame(2, _step, &grid);
+        export_frame(2, step, &grid);
     }
     corners_on(&mut grid);
 
@@ -130,9 +128,9 @@ fn switch_lights(grid: &mut Grid) {
 #[cfg(feature = "ascii")]
 fn print_ascii(grid: &Grid) {
     print!("\x1b[H\x1b[2J");
-    for y in 0..100 {
-        for x in 0..100 {
-            print!("{}", if grid[y][x] == 1 { 'X' } else { ' ' });
+    for row in grid {
+        for &cell in row {
+            print!("{}", if cell == 1 { 'X' } else { ' ' });
         }
         println!();
     }
@@ -145,18 +143,14 @@ fn export_frame(part: u8, step: u32, grid: &Grid) {
 
     // Iterate over the coordinates and pixels of the image
     for (x, y, pixel) in imgbuf.enumerate_pixels_mut() {
-        let g = (0.4 * y as f32) as u8;
-        let b = (0.4 * x as f32) as u8;
+        let g = u8::try_from(y * 2 / 5).unwrap();
+        let b = u8::try_from(x * 2 / 5).unwrap();
         *pixel = image::Rgb([0, g, b]);
     }
 
-    for y in 0..100 {
-        for x in 0..100 {
-            let color = grid[y][x];
-
+    for (row, y) in grid.iter().zip(0u32..) {
+        for (&color, x) in row.iter().zip(0u32..) {
             if color == 1 {
-                let x = x as u32;
-                let y = y as u32;
                 for k in 0..4 {
                     let pixel = imgbuf.get_pixel_mut(x * 2 + k % 2, y * 2 + k / 2);
                     *pixel = image::Rgb([255, 0, 0]);
@@ -167,3 +161,7 @@ fn export_frame(part: u8, step: u32, grid: &Grid) {
 
     imgbuf.save(format!("frame_{part}_{step:03}.png")).unwrap();
 }
+
+/// Sans la feature `anim`, aucune image n'est générée.
+#[cfg(not(feature = "anim"))]
+const fn export_frame(_part: u8, _step: u32, _grid: &Grid) {}

@@ -81,7 +81,6 @@ pub fn solve(data: &str) -> (usize, i32) {
             }
 
             for b_scan in scanner_rotated_list[*scanner_id].iter().take(24) {
-
                 let mut match_points: FxHashMap<Point, i32> = FxHashMap::default();
 
                 for bi in b_scan.iter().take(scanners[*scanner_id].len()) {
@@ -148,10 +147,11 @@ fn load_scanners(data: &str) -> Vec<Vec<Point>> {
 
     for line in data.lines() {
         if let Ok(_id) = scan_fmt!(&line, "--- scanner {} ---", i32)
-            && !beacons.is_empty() {
-                scanners.push(beacons);
-                beacons = Vec::new();
-            }
+            && !beacons.is_empty()
+        {
+            scanners.push(beacons);
+            beacons = Vec::new();
+        }
 
         if let Ok((x, y, z)) = scan_fmt!(&line, "{},{},{}", i32, i32, i32) {
             let p = Point { x, y, z };

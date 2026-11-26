@@ -9,15 +9,9 @@ use std::fmt::Write as _; // import without risk of name clashing
 ///
 /// Dare Mighty Things 🚀
 fn pathfinder(grid: &Grid<u8>) -> String {
-    let (position, direction_symbol) = grid
-        .iter()
-        .find(|(_, c)| b"^>v<".contains(c))
-        .unwrap();
+    let (position, direction_symbol) = grid.iter().find(|(_, c)| b"^>v<".contains(c)).unwrap();
 
-    let mut direction = b"^>v<"
-        .iter()
-        .position(|d| d == direction_symbol)
-        .unwrap();
+    let mut direction = b"^>v<".iter().position(|d| d == direction_symbol).unwrap();
 
     // build the scaffolding
     let moves = &[Coord::UP, Coord::RIGHT, Coord::DOWN, Coord::LEFT];
@@ -104,9 +98,10 @@ impl<'a> PathCompressor<'a> {
                     self.functions[i] = "";
                 }
             } else if let Some(zz) = path.strip_prefix(needle)
-                && !self.compress(zz) {
-                    return false;
-                }
+                && !self.compress(zz)
+            {
+                return false;
+            }
 
             self.routines.pop();
         }

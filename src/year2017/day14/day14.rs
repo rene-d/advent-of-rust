@@ -1,6 +1,6 @@
 //! [Day 14: Disk Defragmentation](https://adventofcode.com/2017/day/14)
 
-use aoc::{knot, Coord, Grid};
+use aoc::{Coord, Grid, knot};
 
 const fn count_ones(value: u8) -> u32 {
     let mut count = 0;

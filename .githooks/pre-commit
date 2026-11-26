@@ -45,7 +45,6 @@ fi
 IFS=$'\n'
 FILES=($(git diff --cached --name-only --diff-filter=ACMR))
 
-rundir=$PWD
 
 for file in ${FILES[*]} ; do
 
@@ -67,10 +66,10 @@ for file in ${FILES[*]} ; do
 	fi
 
 	# Rust
+	# rustfmt sur le fichier lui-même : les modules des jours sont déclarés
+	# par une macro dans src/lib.rs, et cargo fmt ne les atteint pas.
 	if [[ $file =~ .+\.rs ]] ; then
-		cd $(dirname $file)
-		cargo fmt
-		cd $rundir
+		rustfmt --edition 2024 $file
 		echo $file
 		git add $file
 	fi

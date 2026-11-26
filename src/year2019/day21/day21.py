@@ -40,20 +40,17 @@ def run_script(script):
 
 
 # J = not A or not (C and D)
-run_script(
-    """\
+run_script("""\
 NOT A J
 NOT C T
 AND D T
 OR T J
 WALK
-"""
-)
+""")
 
 
 # J = not A or not (C and D)
-run_script(
-    """\
+run_script("""\
 NOT B J
 NOT C T
 OR T J
@@ -62,5 +59,4 @@ AND H J
 NOT A T
 OR T J
 RUN
-"""
-)
+""")

@@ -59,6 +59,7 @@ class _Session:
     def post(self, url, data=None):
         return self._request(url, data)
 
+
 # ---------
 
 
@@ -318,7 +319,7 @@ class AocSession:
 
             if f.exists():
                 nfound = len(f.read_text().splitlines())
-                if nb_stars != nfound and not (nb_stars == 2 and nfound == 1 and day == 25):
+                if nb_stars != nfound and not (nb_stars == 2 and nfound == 1 and day == aoc_puzzles_by_year(year)):
                     f.unlink()
 
             if not f.exists():

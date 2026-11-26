@@ -1,4 +1,4 @@
-use std::{error::Error, path::PathBuf, time::Duration};
+use std::{error::Error, fmt::Write, path::PathBuf, time::Duration};
 
 use libsql::{Builder, Connection};
 use sha2::{Digest, Sha256};
@@ -72,11 +72,10 @@ impl TimingsDb for RunDb {
     ) -> Result<Duration, Box<dyn Error>> {
         let mut hasher = Sha256::new();
         hasher.update(data.trim_ascii());
-        let digest = hasher
-            .finalize()
-            .iter()
-            .map(|b| format!("{:02x}", b))
-            .collect::<String>();
+        let digest = hasher.finalize().iter().fold(String::new(), |mut s, b| {
+            let _ = write!(s, "{b:02x}");
+            s
+        });
 
         let elapsed_nanos = i64::try_from(elapsed.as_nanos())?;
 
