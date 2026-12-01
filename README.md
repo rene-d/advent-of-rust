@@ -1,8 +1,8 @@
 # [Advent of Code](https://adventofcode.com) in Rust 🦀
 
-![Stars: 524](https://img.shields.io/badge/Stars-524⭐-blue)
-![Rust: 262](https://img.shields.io/badge/Rust-262-cyan?logo=Rust)
-![Python: 127](https://img.shields.io/badge/Python-127-cyan?logo=Python)
+![Stars: 526](https://img.shields.io/badge/Stars-526⭐-blue)
+![Rust: 263](https://img.shields.io/badge/Rust-263-cyan?logo=Rust)
+![Python: 128](https://img.shields.io/badge/Python-128-cyan?logo=Python)
 
 ![calendars](./scripts/assets/calendars.gif) <img src="./scripts/assets/ferris.png" alt="Christmas Ferris" width="400" />
 
@@ -10,27 +10,17 @@
 
 Made for fun 😎 and to practice Rust. Many thanks to [Eric Wastl](https://twitter.com/ericwastl).
 
-## 2025 (last event) ([Calendar](https://adventofcode.com/2025)) ([Solutions](src/year2025/)) : 24⭐
+## 2026 (current event) ([Calendar](https://adventofcode.com/2026)) ([Solutions](src/year2026/)) : 2⭐
 
-Puzzle                                                              | Stars | Languages
-------------------------------------------------------------------- | ----- | -----------
-[Day 1: Secret Entrance](https://adventofcode.com/2025/day/1)       | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2025/day1/day1.rs) [![Python](./scripts/assets/python.png)](src/year2025/day1/day1.py) [![C](./scripts/assets/c.png)](src/year2025/day1/day1.c) [![Go](./scripts/assets/go.png)](src/year2025/day1/day1.go)
-[Day 2: Gift Shop](https://adventofcode.com/2025/day/2)             | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2025/day2/day2.rs) [![Python](./scripts/assets/python.png)](src/year2025/day2/day2.py) [![Go](./scripts/assets/go.png)](src/year2025/day2/day2.go)
-[Day 3: Lobby](https://adventofcode.com/2025/day/3)                 | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2025/day3/day3.rs) [![Python](./scripts/assets/python.png)](src/year2025/day3/day3.py) [![Go](./scripts/assets/go.png)](src/year2025/day3/day3.go)
-[Day 4: Printing Department](https://adventofcode.com/2025/day/4)   | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2025/day4/day4.rs) [![Python](./scripts/assets/python.png)](src/year2025/day4/day4.py) [![Go](./scripts/assets/go.png)](src/year2025/day4/day4.go)
-[Day 5: Cafeteria](https://adventofcode.com/2025/day/5)             | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2025/day5/day5.rs) [![Go](./scripts/assets/go.png)](src/year2025/day5/day5.go)
-[Day 6: Trash Compactor](https://adventofcode.com/2025/day/6)       | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2025/day6/day6.rs) [![Rust](./scripts/assets/rust.png)](src/year2025/day6/day6_declarative.rs) [![Python](./scripts/assets/python.png)](src/year2025/day6/day6.py)
-[Day 7: Laboratories](https://adventofcode.com/2025/day/7)          | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2025/day7/day7.rs) [![Go](./scripts/assets/go.png)](src/year2025/day7/day7.go) [🎁](src/year2025/day7/README.md)
-[Day 8: Playground](https://adventofcode.com/2025/day/8)            | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2025/day8/day8.rs)
-[Day 9: Movie Theater](https://adventofcode.com/2025/day/9)         | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2025/day9/day9.rs) [![Rust](./scripts/assets/rust.png)](src/year2025/day9/day9_geo.rs) [![Python](./scripts/assets/python.png)](src/year2025/day9/day9_img.py) [🎁](src/year2025/day9/README.md)
-[Day 10: Factory](https://adventofcode.com/2025/day/10)             | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2025/day10/day10.rs)
-[Day 11: Reactor](https://adventofcode.com/2025/day/11)             | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2025/day11/day11.rs)
-[Day 12: Christmas Tree Farm](https://adventofcode.com/2025/day/12) | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2025/day12/day12.rs)
+Puzzle                                                   | Stars | Languages
+-------------------------------------------------------- | ----- | -----------
+[Day 1: Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2026/day1/day1.rs) [![Python](./scripts/assets/python.png)](src/year2026/day1/day1.py)
 
 ## All years
 
 Calendar | Solutions | Stars | Rust | Python | 🎁
 -------- | --------- | ----- | ---- | ------ | --
+[Advent of Code 2026](https://adventofcode.com/2026) | [Solutions](src/year2026/README.md) |   2⭐ |   1 |   1 |    
 [Advent of Code 2025](https://adventofcode.com/2025) | [Solutions](src/year2025/README.md) |  24⭐ |  12 |   5 |   2
 [Advent of Code 2024](https://adventofcode.com/2024) | [Solutions](src/year2024/README.md) |  50⭐ |  25 |  11 |   3
 [Advent of Code 2023](https://adventofcode.com/2023) | [Solutions](src/year2023/README.md) |  50⭐ |  25 |  10 |   2
@@ -86,35 +76,35 @@ day |    2015 |    2016 |    2017 |    2018 |    2019 |    2020
 24 |    7 ms |    1 ms |   35 ms |    9 ms |   20 ms |   30 ms
 25 |   56 ms |    9 ms |  117 ms |  736 µs |    9 ms |   77 µs
 
-day |    2021 |    2022 |    2023 |    2024 |    2025
-------- | ------- | ------- | ------- | ------- | -------
-1 |   11 µs |   27 µs |   91 µs |   68 µs |   29 µs
-2 |   21 µs |   51 µs |   87 µs |  169 µs |  439 µs
-3 |   52 µs |   41 µs |   80 µs |  404 µs |  233 µs
-4 |  104 µs |  183 µs |  160 µs |  227 µs |    2 ms
-5 |  450 µs |  233 µs |   29 µs |    3 ms |   37 µs
-6 |    3 µs |  546 µs |    3 µs |    3 ms |   18 µs
-7 |  221 µs |  157 µs |   10 ms |   14 ms |  235 µs
-8 |  426 µs |  364 µs |  650 µs |   62 µs |   11 ms
-9 |  276 µs |  378 µs |  235 µs |  188 µs |    2 ms
-10 |   41 µs |    9 µs |   12 ms |  257 µs |    2 ms
-11 |  124 µs |    3 ms |  701 µs |    5 ms |  124 µs
-12 |   18 ms |  500 µs |   31 ms |    2 ms |   12 ms
-13 |  890 µs |  520 µs |  152 µs |   35 µs |
-14 |  328 µs |    6 ms |   22 ms |   13 ms |
-15 |   21 ms |   15 µs |  183 µs |  753 µs |
-16 |   17 µs |    2 ms |   13 ms |    2 ms |
-17 |   50 ms |  674 µs |   96 ms |    6 µs |
-18 |    4 ms |    1 ms |   27 µs |  196 µs |
-19 |    4 ms |    5 ms |  955 µs |   32 ms |
-20 |   61 ms |   62 ms |    2 ms |    6 ms |
-21 |    1 ms |  356 µs |  570 µs |  460 µs |
-22 |   47 ms |    2 ms |    4 ms |    7 ms |
-23 |  123 ms |   97 ms |  113 ms |  213 µs |
-24 |   45 ms |   59 ms |  530 µs |  139 µs |
-25 |   46 ms |    6 µs |  185 µs |  276 µs |
+day |    2021 |    2022 |    2023 |    2024 |    2025 |    2026
+------- | ------- | ------- | ------- | ------- | ------- | -------
+1 |   11 µs |   27 µs |   91 µs |   68 µs |   29 µs |  240 µs
+2 |   21 µs |   51 µs |   87 µs |  169 µs |  439 µs |
+3 |   52 µs |   41 µs |   80 µs |  404 µs |  233 µs |
+4 |  104 µs |  183 µs |  160 µs |  227 µs |    2 ms |
+5 |  450 µs |  233 µs |   29 µs |    3 ms |   37 µs |
+6 |    3 µs |  546 µs |    3 µs |    3 ms |   18 µs |
+7 |  221 µs |  157 µs |   10 ms |   14 ms |  235 µs |
+8 |  426 µs |  364 µs |  650 µs |   62 µs |   11 ms |
+9 |  276 µs |  378 µs |  235 µs |  188 µs |    2 ms |
+10 |   41 µs |    9 µs |   12 ms |  257 µs |    2 ms |
+11 |  124 µs |    3 ms |  701 µs |    5 ms |  124 µs |
+12 |   18 ms |  500 µs |   31 ms |    2 ms |   12 ms |
+13 |  890 µs |  520 µs |  152 µs |   35 µs |  |
+14 |  328 µs |    6 ms |   22 ms |   13 ms |  |
+15 |   21 ms |   15 µs |  183 µs |  753 µs |  |
+16 |   17 µs |    2 ms |   13 ms |    2 ms |  |
+17 |   50 ms |  674 µs |   96 ms |    6 µs |  |
+18 |    4 ms |    1 ms |   27 µs |  196 µs |  |
+19 |    4 ms |    5 ms |  955 µs |   32 ms |  |
+20 |   61 ms |   62 ms |    2 ms |    6 ms |  |
+21 |    1 ms |  356 µs |  570 µs |  460 µs |  |
+22 |   47 ms |    2 ms |    4 ms |    7 ms |  |
+23 |  123 ms |   97 ms |  113 ms |  213 µs |  |
+24 |   45 ms |   59 ms |  530 µs |  139 µs |  |
+25 |   46 ms |    6 µs |  185 µs |  276 µs |  |
 
-Total : 2.787 s
+Total : 2.788 s
 
 ## Under the hood 🎄
 

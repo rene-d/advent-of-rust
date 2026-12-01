@@ -18,7 +18,8 @@ pub fn solutions(year: Option<u16>, day: Option<u8>, alt: &Option<String>) -> Ve
         .chain(year2022())
         .chain(year2023())
         .chain(year2024())
-        .chain(year2025());
+        .chain(year2025())
+        .chain(year2026());
 
     sols.filter(|sol| year.is_none_or(|x| x == sol.year))
         .filter(|sol| day.is_none_or(|x| x == sol.day))
@@ -132,4 +133,8 @@ make_year!(year2024
 
 make_year!(year2025
     day1,day2,day3,day4,day5,day6,day7,day8,day9,day10,day11,day12
+);
+
+make_year!(year2026
+    day1
 );
