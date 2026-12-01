@@ -591,6 +591,7 @@ def get_languages(sols, readme_dir: Path, rootdir: Path):
         ("Lua", ".lua", "lua"),
         ("JS", ".js", "javascript"),
         ("Bash", ".bash", "bash"),
+        ("Awk", ".awk", "awk"),
         ("Swift", ".swift", "swift"),
         ("Java", ".java", "java"),
         ("C#", ".cs", "csharp"),

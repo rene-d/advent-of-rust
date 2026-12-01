@@ -144,6 +144,7 @@ LANGUAGES = {
     "Ruby": "src/year{year}/day{day}/day{day}.rb",
     "Perl": "src/year{year}/day{day}/day{day}.pl",
     "Bash": "src/year{year}/day{day}/day{day}.bash",
+    "Awk": "src/year{year}/day{day}/day{day}.awk",
     "Java": "{AOC_TARGET_DIR}/build/year{year}/day{day}.class",
     "Go": "{AOC_TARGET_DIR}/build/year{year}/day{day}_go",
     "C#": "{AOC_TARGET_DIR}/build/year{year}/day{day}_cs.exe",
@@ -175,6 +176,7 @@ INTERPRETERS = {
     "Perl": {"Perl": "perl"},
     "Tcl": {"Tcl": "tclsh"},
     "Bash": {"Bash": "bash"},
+    "Awk": {"Awk": "awk"},
 }
 
 LANGUAGES_VERSIONS = {
@@ -195,6 +197,7 @@ LANGUAGES_VERSIONS = {
     "Perl": "{interpreter} -v",
     "Tcl": "echo 'puts [info patchlevel]' | {interpreter}",
     "Bash": "{interpreter} --version",
+    "Awk": "{interpreter} --version",
 }
 
 
@@ -773,12 +776,19 @@ def run(
         else:
             cmd = [prog.absolute().as_posix()]
 
+        # awk reads its program with -f
+        if lang == "Awk":
+            cmd.insert(0, "-f")
+
         # add the interpreter
         if interpreter:
             cmd.insert(0, interpreter)
 
     cmd.append(file.absolute().as_posix())
-    cmd.append("--elapsed")
+
+    # awk would take --elapsed for an input file
+    if lang != "Awk":
+        cmd.append("--elapsed")
 
     env = os.environ.copy()
     env["NO_COLOR"] = "1"

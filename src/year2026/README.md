@@ -9,4 +9,4 @@
 
 Puzzle                                                   | Stars | Languages
 -------------------------------------------------------- | ----- | -----------
-[Day 1: Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐  | [![Rust](../../scripts/assets/rust.png)](day1/day1.rs) [![Python](../../scripts/assets/python.png)](day1/day1.py)
+[Day 1: Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐  | [![Rust](../../scripts/assets/rust.png)](day1/day1.rs) [![Python](../../scripts/assets/python.png)](day1/day1.py) [![Awk](../../scripts/assets/awk.png)](day1/day1.awk)

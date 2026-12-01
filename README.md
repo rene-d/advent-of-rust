@@ -14,7 +14,7 @@ Made for fun 😎 and to practice Rust. Many thanks to [Eric Wastl](https://twit
 
 Puzzle                                                   | Stars | Languages
 -------------------------------------------------------- | ----- | -----------
-[Day 1: Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2026/day1/day1.rs) [![Python](./scripts/assets/python.png)](src/year2026/day1/day1.py)
+[Day 1: Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐  | [![Rust](./scripts/assets/rust.png)](src/year2026/day1/day1.rs) [![Python](./scripts/assets/python.png)](src/year2026/day1/day1.py) [![Awk](./scripts/assets/awk.png)](src/year2026/day1/day1.awk)
 
 ## All years
 
@@ -78,7 +78,7 @@ day |    2015 |    2016 |    2017 |    2018 |    2019 |    2020
 
 day |    2021 |    2022 |    2023 |    2024 |    2025 |    2026
 ------- | ------- | ------- | ------- | ------- | ------- | -------
-1 |   11 µs |   27 µs |   91 µs |   68 µs |   29 µs |  240 µs
+1 |   11 µs |   27 µs |   91 µs |   68 µs |   29 µs |   30 µs
 2 |   21 µs |   51 µs |   87 µs |  169 µs |  439 µs |
 3 |   52 µs |   41 µs |   80 µs |  404 µs |  233 µs |
 4 |  104 µs |  183 µs |  160 µs |  227 µs |    2 ms |
@@ -104,7 +104,7 @@ day |    2021 |    2022 |    2023 |    2024 |    2025 |    2026
 24 |   45 ms |   59 ms |  530 µs |  139 µs |  |
 25 |   46 ms |    6 µs |  185 µs |  276 µs |  |
 
-Total : 2.788 s
+Total : 2.787 s
 
 ## Under the hood 🎄
 
